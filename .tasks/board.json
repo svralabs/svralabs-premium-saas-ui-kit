@@ -1,0 +1,205 @@
+{
+  "project_name": "svralabs-premium-saas-ui-kit",
+  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. Tailwind CSS for styling. React Router v6 for navigation. No state management lib (useContext + useReducer for global state). Vite build tool. TypeScript. ESLint + Prettier. Mobile-first responsive design. Dark mode toggle. Accessibility: WCAG 2.1 AA compliance. All API calls via custom hook useApi() in src/hooks/.",
+  "tickets": [
+    {
+      "id": "TASK-001",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Dashboard page (src/pages/Dashboard.jsx)",
+      "source_screen": "Dashboard_v3_final",
+      "description": "Convert Stitch Dashboard screen to React. Include: summary cards grid, recent activity feed, quick actions panel, user stats chart (recharts), notifications dropdown. Responsive layout. Dark mode support. Accessibility: keyboard nav, ARIA labels, focus states. Data: mock API responses in src/mocks/.",
+      "target_files": [
+        "src/pages/Dashboard.jsx",
+        "src/mocks/dashboardData.js"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch design (Dashboard_v3_final).",
+        "All interactive elements functional (cards, dropdowns, chart tooltips).",
+        "Responsive: mobile, tablet, desktop breakpoints.",
+        "Dark mode toggle works without page reload.",
+        "WCAG 2.1 AA compliant (axe-core audit passes).",
+        "Mock data loads via useApi() hook. No hardcoded values in component."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-002",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Auth flow (Login, Signup, Forgot Password pages)",
+      "source_screen": "Auth_Login_v2, Auth_Signup_v1, Auth_ForgotPassword_v1",
+      "description": "Implement auth pages: Login, Signup, Forgot Password. Form validation (react-hook-form). Error handling. Loading states. Social auth buttons (Google, GitHub). Dark mode. Accessibility: form labels, error messages, focus management. Redirect logic: post-auth routes. Data: mock auth API in src/mocks/auth.js.",
+      "target_files": [
+        "src/pages/Login.jsx",
+        "src/pages/Signup.jsx",
+        "src/pages/ForgotPassword.jsx",
+        "src/mocks/auth.js",
+        "src/hooks/useAuth.js"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch auth screens.",
+        "Form validation matches design specs (e.g., password min 8 chars).",
+        "Error messages display for invalid inputs.",
+        "Loading spinner during mock API calls.",
+        "Social auth buttons link to placeholder URLs.",
+        "Redirect to Dashboard after successful login/signup.",
+        "Forgot password flow: email input, success message.",
+        "WCAG 2.1 AA compliant."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-003",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Billing & Subscription page (src/pages/Billing.jsx)",
+      "source_screen": "Billing_v4_final",
+      "description": "Convert Billing screen. Include: current plan card, payment method form (Stripe Elements), invoice history table, upgrade/downgrade modal. Responsive. Dark mode. Accessibility: form controls, table navigation. Data: mock billing API in src/mocks/billing.js. Stripe Elements: load via CDN (no npm package).",
+      "target_files": [
+        "src/pages/Billing.jsx",
+        "src/mocks/billing.js",
+        "src/components/StripeElementsWrapper.jsx"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch Billing_v4_final.",
+        "Stripe Elements form renders correctly (test mode).",
+        "Plan upgrade/downgrade modal opens/closes.",
+        "Invoice table sortable, paginated (client-side).",
+        "Dark mode toggle updates Stripe Elements theme.",
+        "WCAG 2.1 AA compliant."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-004",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "User Management page (src/pages/Users.jsx)",
+      "source_screen": "Users_v3_final",
+      "description": "Convert Users screen. Include: user table (sortable, searchable), add/edit user modal, role assignment dropdown, bulk actions. Responsive. Dark mode. Accessibility: table keyboard nav, modal focus trap. Data: mock users API in src/mocks/users.js. Table: use react-table v8 (already installed).",
+      "target_files": [
+        "src/pages/Users.jsx",
+        "src/mocks/users.js",
+        "src/components/UserModal.jsx"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch Users_v3_final.",
+        "User table: sort, search, pagination (client-side).",
+        "Add/edit user modal: form validation, success state.",
+        "Bulk actions: select users, apply role/export/delete.",
+        "Dark mode toggle updates table and modal.",
+        "WCAG 2.1 AA compliant."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-005",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Settings page (src/pages/Settings.jsx)",
+      "source_screen": "Settings_v2_final",
+      "description": "Convert Settings screen. Tabs: Profile, Security, Notifications, Integrations. Profile: avatar upload (mock), form. Security: 2FA toggle, password change. Notifications: email/SMS toggles. Integrations: OAuth apps list. Responsive. Dark mode. Accessibility: tab navigation, form controls. Data: mock settings API in src/mocks/settings.js.",
+      "target_files": [
+        "src/pages/Settings.jsx",
+        "src/mocks/settings.js",
+        "src/components/SettingsTabs.jsx"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch Settings_v2_final.",
+        "Tabs: keyboard-navigable, URL hash updates.",
+        "Profile: avatar upload mock (no backend).",
+        "Security: 2FA toggle updates mock API.",
+        "Notifications: toggles persist to mock API.",
+        "Integrations: OAuth apps list sortable.",
+        "Dark mode toggle updates all tabs.",
+        "WCAG 2.1 AA compliant."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-006",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Shared UI components (src/components/)",
+      "source_screen": "all_screens",
+      "description": "Extract reusable components from screens. Include: Button, Card, Dropdown, Modal, Table, Input, Toggle, Tooltip, NotificationBanner. Props: variants (primary/secondary), sizes, dark mode. Accessibility: ARIA attributes, keyboard events. Storybook: add stories for each component. No business logic. Pure presentational.",
+      "target_files": [
+        "src/components/Button.jsx",
+        "src/components/Card.jsx",
+        "src/components/Dropdown.jsx",
+        "src/components/Modal.jsx",
+        "src/components/Table.jsx",
+        "src/components/Input.jsx",
+        "src/components/Toggle.jsx",
+        "src/components/Tooltip.jsx",
+        "src/components/NotificationBanner.jsx",
+        "src/stories/*.stories.jsx"
+      ],
+      "acceptance_criteria": [
+        "Components match Stitch design system specs.",
+        "Props: variants, sizes, dark mode support.",
+        "Accessibility: ARIA roles, keyboard nav, focus states.",
+        "Storybook stories: all variants, states (hover, focus, disabled).",
+        "No business logic. Pure presentational.",
+        "Used in at least 2 pages (verify)."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-007",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "API client and mocks (src/hooks/useApi.js, src/mocks/)",
+      "source_screen": "",
+      "description": "Implement useApi() hook. Features: request/response interceptors, error handling, loading states, retry logic (3 attempts). Mock API: MSW (Mock Service Worker) for all endpoints. Mock data: match Stitch screens. Environment: mocks active in dev, disabled in prod. File structure: src/mocks/handlers.js, src/mocks/browser.js.",
+      "target_files": [
+        "src/hooks/useApi.js",
+        "src/mocks/handlers.js",
+        "src/mocks/browser.js",
+        "src/mocks/dashboardData.js",
+        "src/mocks/auth.js",
+        "src/mocks/billing.js",
+        "src/mocks/users.js",
+        "src/mocks/settings.js"
+      ],
+      "acceptance_criteria": [
+        "useApi() hook: handles GET/POST/PUT/DELETE.",
+        "Interceptors: add auth token, log errors.",
+        "Loading states: isLoading, isError, data, error.",
+        "Retry logic: 3 attempts for 5xx errors.",
+        "MSW: intercepts all API calls in dev.",
+        "Mock data: matches Stitch screen data.",
+        "Prod: mocks disabled (verify with NODE_ENV=production)."
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-008",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
+      "source_screen": "",
+      "description": "Implement app shell. Components: navigation bar (collapsible sidebar), top bar (user menu, dark mode toggle), main content area. Router: React Router v6. Routes: /dashboard, /billing, /users, /settings, /login, /signup, /forgot-password. Auth guard: redirect to login if unauthenticated. Layout: responsive (sidebar collapses on mobile). Dark mode: persist to localStorage. Accessibility: skip link, ARIA landmarks.",
+      "target_files": [
+        "src/App.jsx",
+        "src/components/NavBar.jsx",
+        "src/components/TopBar.jsx",
+        "src/components/AuthGuard.jsx",
+        "src/routes.jsx"
+      ],
+      "acceptance_criteria": [
+        "Navigation bar: collapsible, responsive.",
+        "Top bar: user menu, dark mode toggle functional.",
+        "Router: all routes load correct page component.",
+        "Auth guard: redirects unauthenticated users to login.",
+        "Dark mode: persists across page reloads.",
+        "Accessibility: skip link, ARIA landmarks (header, nav, main).",
+        "Responsive: mobile, tablet, desktop breakpoints."
+      ],
+      "status": "DONE"
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "updated_at": "2026-08-20 11:55:13"
+}
