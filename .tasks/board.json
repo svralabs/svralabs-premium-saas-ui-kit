@@ -1,25 +1,25 @@
 {
   "project_name": "svralabs-premium-saas-ui-kit",
-  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. Tailwind CSS for styling. React Router for navigation. No state management library (use React context for global state). API calls via fetch. Static assets in public/.",
+  "architecture_summary": "Modular React app. Pages in src/pages/. Shared components in src/components/. CSS Modules for styling. React Router v6 for navigation. Vite for build. No state management lib (use React context + native hooks).",
   "tickets": [
     {
       "id": "TASK-001",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build auth pages (Login, Signup, Forgot Password)",
-      "source_screen": "auth_screens",
-      "description": "Convert Stitch auth screens to React. Login, Signup, Forgot Password pages. Form validation with client-side checks. Error states for API failures. Redirect logic post-auth.",
+      "title": "Dashboard page skeleton from Stitch design",
+      "source_screen": "dashboard_v3",
+      "description": "Convert Stitch dashboard screen to React. Static layout first. Include: top metrics cards, recent activity table, quick actions sidebar. Use placeholder data. No API calls yet.",
       "target_files": [
-        "src/pages/Login.jsx",
-        "src/pages/Signup.jsx",
-        "src/pages/ForgotPassword.jsx"
+        "src/pages/Dashboard.jsx",
+        "src/components/MetricCard.jsx",
+        "src/components/ActivityTable.jsx",
+        "src/styles/dashboard.module.css"
       ],
       "acceptance_criteria": [
-        "Forms match Stitch design pixel-perfect",
-        "Client-side validation for email/password fields",
-        "Error messages display for API failures",
-        "Redirect to dashboard after successful login/signup",
-        "Password reset link sent confirmation screen"
+        "Pixel-perfect match to Stitch design",
+        "Responsive layout (mobile/desktop)",
+        "No console errors",
+        "Placeholder data hardcoded in component"
       ],
       "status": "DONE"
     },
@@ -27,18 +27,21 @@
       "id": "TASK-002",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build main dashboard page",
-      "source_screen": "dashboard_screen",
-      "description": "Convert Stitch dashboard screen. Stats cards, recent activity feed, quick actions. Responsive layout. Data fetch from mock API. Loading skeletons for async data.",
+      "title": "Auth pages (Login, Signup, Forgot Password) from Stitch",
+      "source_screen": "auth_flows",
+      "description": "Convert Stitch auth screens to React. Forms use native HTML5 validation. No backend integration yet. Include: login, signup, forgot password, reset password pages.",
       "target_files": [
-        "src/pages/Dashboard.jsx"
+        "src/pages/Login.jsx",
+        "src/pages/Signup.jsx",
+        "src/pages/ForgotPassword.jsx",
+        "src/pages/ResetPassword.jsx",
+        "src/styles/auth.module.css"
       ],
       "acceptance_criteria": [
-        "Layout matches Stitch design",
-        "Stats cards display mock data",
-        "Recent activity feed scrollable",
-        "Quick actions clickable",
-        "Loading skeletons show during data fetch"
+        "Pixel-perfect match to Stitch design",
+        "Form validation matches design specs (error messages, field states)",
+        "No console errors",
+        "Placeholder form submission handlers (log to console)"
       ],
       "status": "DONE"
     },
@@ -46,20 +49,21 @@
       "id": "TASK-003",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build user management pages (List, Create, Edit)",
-      "source_screen": "user_management_screens",
-      "description": "Convert Stitch user management screens. User list with pagination, create user form, edit user form. Table sorting/filtering. Form validation. Confirmation modals for delete actions.",
+      "title": "Billing & Subscription page from Stitch",
+      "source_screen": "billing_v2",
+      "description": "Convert Stitch billing screen to React. Include: current plan card, payment method form, invoice history table, upgrade/downgrade modal. Static data only.",
       "target_files": [
-        "src/pages/Users/List.jsx",
-        "src/pages/Users/Create.jsx",
-        "src/pages/Users/Edit.jsx"
+        "src/pages/Billing.jsx",
+        "src/components/PlanCard.jsx",
+        "src/components/InvoiceTable.jsx",
+        "src/components/UpgradeModal.jsx",
+        "src/styles/billing.module.css"
       ],
       "acceptance_criteria": [
-        "User list matches Stitch design",
-        "Pagination works",
-        "Create/edit forms validate inputs",
-        "Delete action shows confirmation modal",
-        "Table sorting/filtering functional"
+        "Pixel-perfect match to Stitch design",
+        "Modal opens/closes on button click",
+        "Responsive layout",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -67,20 +71,20 @@
       "id": "TASK-004",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build settings pages (Profile, Account, Billing)",
-      "source_screen": "settings_screens",
-      "description": "Convert Stitch settings screens. Profile settings, account settings, billing info. Form validation. Save confirmation toasts. Responsive layout.",
+      "title": "User Settings page from Stitch",
+      "source_screen": "settings_v1",
+      "description": "Convert Stitch user settings screen to React. Include: profile section, security settings, notification preferences, connected accounts. Static data only.",
       "target_files": [
-        "src/pages/Settings/Profile.jsx",
-        "src/pages/Settings/Account.jsx",
-        "src/pages/Settings/Billing.jsx"
+        "src/pages/Settings.jsx",
+        "src/components/ProfileSection.jsx",
+        "src/components/SecuritySettings.jsx",
+        "src/styles/settings.module.css"
       ],
       "acceptance_criteria": [
-        "Forms match Stitch design",
-        "Validation for all fields",
-        "Save button shows loading state",
-        "Success toast on save",
-        "Responsive layout works on mobile"
+        "Pixel-perfect match to Stitch design",
+        "Tabs switch content without page reload",
+        "Form fields pre-populated with placeholder data",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -88,23 +92,24 @@
       "id": "TASK-005",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build shared UI components",
+      "title": "Shared UI components library",
       "source_screen": "all_screens",
-      "description": "Extract reusable components from Stitch screens. Buttons, cards, modals, form inputs, tables, navigation items. Tailwind classes for styling. Props for customization.",
+      "description": "Extract reusable components from all Stitch screens. Include: buttons, inputs, cards, modals, dropdowns, toasts. Storybook stories for each.",
       "target_files": [
         "src/components/Button.jsx",
+        "src/components/Input.jsx",
         "src/components/Card.jsx",
         "src/components/Modal.jsx",
-        "src/components/Input.jsx",
-        "src/components/Table.jsx",
-        "src/components/Navigation.jsx"
+        "src/components/Dropdown.jsx",
+        "src/components/Toast.jsx",
+        "src/stories/*.stories.jsx",
+        "src/styles/components.module.css"
       ],
       "acceptance_criteria": [
-        "Components match Stitch design",
-        "Props for all customizable parts",
-        "Tailwind classes for styling",
-        "Components reusable across pages",
-        "Storybook stories for each component"
+        "Components match Stitch design system specs",
+        "Props cover all design variants (size, color, state)",
+        "Storybook stories render all variants",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -112,21 +117,20 @@
       "id": "TASK-006",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build API service layer",
-      "source_screen": "",
-      "description": "Create API service layer. Auth, users, settings endpoints. Error handling. Request/response interceptors. Mock data for development. Environment-based API URL.",
+      "title": "Dark mode toggle implementation",
+      "source_screen": "all_screens",
+      "description": "Add dark mode toggle to app. Use CSS variables for theming. Persist user preference in localStorage. Apply to all pages/components.",
       "target_files": [
-        "src/services/api.js",
-        "src/services/auth.js",
-        "src/services/users.js",
-        "src/services/settings.js"
+        "src/context/ThemeContext.jsx",
+        "src/components/ThemeToggle.jsx",
+        "src/styles/theme.css",
+        "src/styles/globals.css"
       ],
       "acceptance_criteria": [
-        "API calls return mock data in dev",
-        "Error handling for failed requests",
-        "Auth token included in requests",
-        "Environment variable for API URL",
-        "Request/response interceptors work"
+        "Toggle switches between light/dark mode",
+        "Preference persists across page reloads",
+        "All components respect theme",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -134,21 +138,19 @@
       "id": "TASK-007",
       "role": "frontend",
       "model": "hermes-auto",
-      "title": "Build global state management",
+      "title": "API service layer setup",
       "source_screen": "",
-      "description": "Create global state management. Auth state, user profile, theme. React context for state. Custom hooks for access. Persist auth state to localStorage.",
+      "description": "Create API service layer. Use fetch. Centralize base URL, headers, error handling. Mock responses for all endpoints (match Stitch data structure).",
       "target_files": [
-        "src/context/AuthContext.jsx",
-        "src/context/ThemeContext.jsx",
-        "src/hooks/useAuth.js",
-        "src/hooks/useTheme.js"
+        "src/services/api.js",
+        "src/mocks/handlers.js",
+        "src/mocks/browser.js"
       ],
       "acceptance_criteria": [
-        "Auth state persists across refresh",
-        "User profile accessible globally",
-        "Theme state toggles dark/light mode",
-        "Custom hooks for easy access",
-        "State updates trigger re-renders"
+        "API calls return mock data matching Stitch design",
+        "Error handling for network errors/404s/500s",
+        "Loading states implemented",
+        "No console errors"
       ],
       "status": "DONE"
     },
@@ -157,23 +159,27 @@
       "role": "frontend",
       "model": "hermes-auto",
       "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
-      "source_screen": "app_shell",
-      "description": "Build app shell. Navigation bar, sidebar, main content area. React Router setup. Route guards for auth. Responsive layout. Error boundary for app crashes.",
+      "source_screen": "",
+      "description": "Create app shell. Include: navigation bar, sidebar, footer. Set up React Router v6. Route all pages. Add 404 page. Implement auth layout wrapper (public/private routes).",
       "target_files": [
         "src/App.jsx",
-        "src/routes.jsx",
-        "src/components/Layout.jsx"
+        "src/components/Navbar.jsx",
+        "src/components/Sidebar.jsx",
+        "src/components/Footer.jsx",
+        "src/pages/NotFound.jsx",
+        "src/layouts/AuthLayout.jsx",
+        "src/layouts/MainLayout.jsx"
       ],
       "acceptance_criteria": [
-        "Navigation matches Stitch design",
-        "Route guards redirect unauthenticated users",
-        "Responsive layout works on all screens",
-        "Error boundary catches app crashes",
-        "Router links navigate correctly"
+        "All pages route correctly",
+        "Navigation bar matches Stitch design",
+        "Private routes redirect to login if unauthenticated",
+        "404 page displays for unknown routes",
+        "No console errors"
       ],
       "status": "DONE"
     }
   ],
   "status": "IN_PROGRESS",
-  "updated_at": "2026-08-20 13:52:28"
+  "updated_at": "2026-08-20 15:39:44"
 }

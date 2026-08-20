@@ -5,15 +5,23 @@ import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Dashboard from './pages/Dashboard';
+import Billing from './pages/Billing';
+import ForgotPassword from './pages/ForgotPassword';
+import Settings from './pages/Settings';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
+import ResetPassword from './pages/ResetPassword';
 
 function ScreenBar() {
   const loc = useLocation();
   const navs = [
     { path: '/', label: 'Dashboard' },
+    { path: '/billing', label: 'Billing' },
+    { path: '/forgotpassword', label: 'ForgotPassword' },
+    { path: '/settings', label: 'Settings' },
     { path: '/signup', label: 'Signup' },
-    { path: '/login', label: 'Login' }
+    { path: '/login', label: 'Login' },
+    { path: '/resetpassword', label: 'ResetPassword' }
   ];
 
   return (
@@ -50,8 +58,12 @@ export default function App() {
               <div className="pt-10 min-h-screen">
                 <Routes>
                   <Route path='/' element={<Dashboard />} />
+        <Route path='/billing' element={<Billing />} />
+        <Route path='/forgotpassword' element={<ForgotPassword />} />
+        <Route path='/settings' element={<Settings />} />
         <Route path='/signup' element={<Signup />} />
         <Route path='/login' element={<Login />} />
+        <Route path='/resetpassword' element={<ResetPassword />} />
                   <Route path="*" element={<Dashboard />} />
                 </Routes>
               </div>

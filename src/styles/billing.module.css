@@ -1,0 +1,238 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.planCard {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.planHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.planTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.planPrice {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.planDescription {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.planFeatures {
+  margin-bottom: 1rem;
+}
+
+.planFeature {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.planFeatureIcon {
+  color: #10b981;
+  margin-right: 0.5rem;
+}
+
+.paymentMethod {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.paymentMethodHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.paymentMethodTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.paymentMethodCard {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.paymentMethodIcon {
+  margin-right: 1rem;
+}
+
+.paymentMethodDetails {
+  flex-grow: 1;
+}
+
+.paymentMethodNumber {
+  font-weight: 600;
+}
+
+.paymentMethodExpiry {
+  color: #6b7280;
+}
+
+.invoiceTable {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.invoiceTableHeader {
+  display: flex;
+  background-color: #f9fafb;
+  padding: 1rem;
+  font-weight: 600;
+}
+
+.invoiceTableRow {
+  display: flex;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.invoiceTableCell {
+  flex: 1;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modalContent {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.modalClose {
+  cursor: pointer;
+}
+
+.modalBody {
+  margin-bottom: 1rem;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modalButton {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+
+.modalButtonPrimary {
+  background-color: #10b981;
+  color: white;
+  margin-left: 1rem;
+}
+
+.modalButtonSecondary {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.planCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.planCardSelected {
+  border: 2px solid #10b981;
+}
+
+.planCardButton {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.planCardButtonSelected {
+  background-color: #10b981;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    margin-bottom: 1rem;
+  }
+
+  .planCardGrid {
+    grid-template-columns: 1fr;
+  }
+}

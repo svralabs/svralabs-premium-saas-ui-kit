@@ -1,26 +1,12 @@
 import React from 'react';
+import styles from '../styles/components.module.css';
 
-export default function Card({
-  children,
-  title,
-  footer,
-  className = '',
-}) {
+export default function Card({ children, className = '', ...props }) {
+  const cardClasses = [styles.card, className].filter(Boolean).join(' ');
+
   return (
-    <div className={`bg-white rounded-lg shadow-md overflow-hidden ${className}`}>
-      {title && (
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900">{title}</h3>
-        </div>
-      )}
-      <div className="p-6">
-        {children}
-      </div>
-      {footer && (
-        <div className="px-6 py-4 border-t border-gray-200">
-          {footer}
-        </div>
-      )}
+    <div className={cardClasses} {...props}>
+      {children}
     </div>
   );
 }

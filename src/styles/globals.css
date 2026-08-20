@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'theme.css';
+
+body {
+  @apply bg-[var(--color-background)] text-[var(--color-text)] transition-colors duration-300;
+}
+
+button {
+  @apply bg-[var(--color-primary)] text-[var(--color-text)] hover:bg-[var(--color-primary-dark)];
+}
+
+.dark button {
+  @apply bg-[var(--color-primary-dark)] text-[var(--color-text-dark)] hover:bg-[var(--color-primary)];
+}
+
+input, textarea, select {
+  @apply bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-border)];
+}
+
+.dark input, .dark textarea, .dark select {
+  @apply bg-[var(--color-background-dark)] text-[var(--color-text-dark)] border-[var(--color-border-dark)];
+}

@@ -1,29 +1,39 @@
-import axios from 'axios';
+const API_BASE_URL = 'https://api.svralabs.com';
 
-const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:3000/api',
-});
+const defaultHeaders = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+};
 
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+async function apiRequest(endpoint, options = {}) {
+  const url = `${API_BASE_URL}${endpoint}`;
+  const config = {
+    ...options,
+    headers: {
+      ...defaultHeaders,
+      ...options.headers,
+    },
+  };
+
+  try {
+    const response = await fetch(url, config);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      localStorage.removeItem('token');
-      window.location.href = '/login';
-    }
-    return Promise.reject(error);
+    return await response.json();
+  } catch (error) {
+    console.error('API request failed:', error);
+    throw error;
   }
-);
+}
 
-export default api;
+export const get = (endpoint) => apiRequest(endpoint, { method: 'GET' });
+export const post = (endpoint, data) => apiRequest(endpoint, {
+  method: 'POST',
+  body: JSON.stringify(data),
+});
+export const put = (endpoint, data) => apiRequest(endpoint, {
+  method: 'PUT',
+  body: JSON.stringify(data),
+});
+export const del = (endpoint) => apiRequest(endpoint, { method: 'DELETE' });
