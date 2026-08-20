@@ -1,25 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  --color-primary: #4338ca;
+  --color-primary-light: #a5b4fc;
+  --color-primary-dark: #312e81;
+  --color-secondary: #10b981;
+  --color-secondary-light: #34d399;
+  --color-secondary-dark: #059669;
+  --color-background: #ffffff;
+  --color-background-dark: #1f2937;
+  --color-surface: #f9fafb;
+  --color-surface-dark: #374151;
+  --color-text: #1f2937;
+  --color-text-dark: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-border-dark: #4b5563;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
 
-@import 'theme.css';
+[data-theme="dark"] {
+  --color-background: #1f2937;
+  --color-background-dark: #111827;
+  --color-surface: #374151;
+  --color-surface-dark: #1f2937;
+  --color-text: #f9fafb;
+  --color-text-dark: #e5e7eb;
+  --color-border: #4b5563;
+  --color-border-dark: #6b7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
-  @apply bg-[var(--color-background)] text-[var(--color-text)] transition-colors duration-300;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 button {
-  @apply bg-[var(--color-primary)] text-[var(--color-text)] hover:bg-[var(--color-primary-dark)];
+  cursor: pointer;
 }
 
-.dark button {
-  @apply bg-[var(--color-primary-dark)] text-[var(--color-text-dark)] hover:bg-[var(--color-primary)];
-}
-
-input, textarea, select {
-  @apply bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-border)];
-}
-
-.dark input, .dark textarea, .dark select {
-  @apply bg-[var(--color-background-dark)] text-[var(--color-text-dark)] border-[var(--color-border-dark)];
+a {
+  text-decoration: none;
+  color: inherit;
 }

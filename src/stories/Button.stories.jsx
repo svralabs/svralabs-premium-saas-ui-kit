@@ -5,57 +5,61 @@ export default {
   title: 'Components/Button',
   component: Button,
   argTypes: {
-    size: {
-      control: {
-        type: 'select',
-        options: ['sm', 'md', 'lg'],
-      },
+    variant: {
+      control: { type: 'select' },
+      options: ['primary', 'secondary', 'danger'],
     },
-    color: {
-      control: {
-        type: 'select',
-        options: ['primary', 'secondary', 'danger'],
-      },
+    size: {
+      control: { type: 'select' },
+      options: ['small', 'medium', 'large'],
     },
     disabled: {
       control: 'boolean',
     },
+    onClick: { action: 'clicked' },
   },
 };
 
-const Template = (args) => <Button {...args}>Button</Button>;
+const Template = (args) => <Button {...args} />;
 
 export const Primary = Template.bind({});
 Primary.args = {
-  color: 'primary',
+  children: 'Primary Button',
+  variant: 'primary',
 };
 
 export const Secondary = Template.bind({});
 Secondary.args = {
-  color: 'secondary',
+  children: 'Secondary Button',
+  variant: 'secondary',
 };
 
 export const Danger = Template.bind({});
 Danger.args = {
-  color: 'danger',
+  children: 'Danger Button',
+  variant: 'danger',
 };
 
 export const Small = Template.bind({});
 Small.args = {
-  size: 'sm',
+  children: 'Small Button',
+  size: 'small',
 };
 
 export const Medium = Template.bind({});
 Medium.args = {
-  size: 'md',
+  children: 'Medium Button',
+  size: 'medium',
 };
 
 export const Large = Template.bind({});
 Large.args = {
-  size: 'lg',
+  children: 'Large Button',
+  size: 'large',
 };
 
 export const Disabled = Template.bind({});
 Disabled.args = {
+  children: 'Disabled Button',
   disabled: true,
 };

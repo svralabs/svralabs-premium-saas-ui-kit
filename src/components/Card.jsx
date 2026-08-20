@@ -1,12 +1,27 @@
 import React from 'react';
-import styles from '../styles/components.module.css';
 
-export default function Card({ children, className = '', ...props }) {
-  const cardClasses = [styles.card, className].filter(Boolean).join(' ');
+const Card = ({
+  children,
+  className = '',
+  hoverable = false,
+  shadow = 'medium',
+}) => {
+  const baseClasses = 'bg-white rounded-lg overflow-hidden';
+  const hoverClasses = hoverable ? 'hover:shadow-lg transition-shadow duration-200' : '';
+  const shadowClasses = {
+    none: '',
+    small: 'shadow-sm',
+    medium: 'shadow-md',
+    large: 'shadow-lg',
+  };
+
+  const cardClasses = `${baseClasses} ${hoverClasses} ${shadowClasses[shadow]} ${className}`;
 
   return (
-    <div className={cardClasses} {...props}>
+    <div className={cardClasses}>
       {children}
     </div>
   );
-}
+};
+
+export default Card;
