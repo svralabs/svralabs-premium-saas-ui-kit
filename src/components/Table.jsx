@@ -1,34 +1,33 @@
 import React from 'react';
 
-const Table = ({
-  columns = [],
-  data = [],
+export default function Table({
+  columns,
+  data,
   className = '',
-  ...props
-}) => {
+}) {
   return (
-    <div className={`overflow-x-auto ${className}`} {...props}>
-      <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-        <thead className="bg-gray-50 dark:bg-gray-800">
+    <div className={`overflow-x-auto ${className}`}>
+      <table className="min-w-full divide-y divide-gray-200">
+        <thead className="bg-gray-50">
           <tr>
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400"
+                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
               >
                 {column.title}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-900 dark:divide-gray-700">
+        <tbody className="bg-white divide-y divide-gray-200">
           {data.map((row, rowIndex) => (
             <tr key={rowIndex}>
               {columns.map((column) => (
                 <td
                   key={`${rowIndex}-${column.key}`}
-                  className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400"
+                  className="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
                 >
                   {row[column.key]}
                 </td>
@@ -39,6 +38,4 @@ const Table = ({
       </table>
     </div>
   );
-};
-
-export default Table;
+}

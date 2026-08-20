@@ -1,19 +1,20 @@
 import React from 'react';
 
-const Button = ({
+export default function Button({
   children,
   variant = 'primary',
   size = 'medium',
+  fullWidth = false,
   disabled = false,
   onClick,
   className = '',
-  ...props
-}) => {
-  const baseClasses = 'rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';
+}) {
+  const baseClasses = 'font-medium rounded-lg transition-colors duration-200';
   const variantClasses = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+    primary: 'bg-blue-600 text-white hover:bg-blue-700',
+    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300',
+    danger: 'bg-red-600 text-white hover:bg-red-700',
+    outline: 'border border-gray-300 text-gray-700 hover:bg-gray-50',
   };
   const sizeClasses = {
     small: 'px-3 py-1.5 text-sm',
@@ -21,18 +22,22 @@ const Button = ({
     large: 'px-6 py-3 text-lg',
   };
 
-  const buttonClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
+  const buttonClasses = [
+    baseClasses,
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth ? 'w-full' : '',
+    disabled ? 'opacity-50 cursor-not-allowed' : '',
+    className,
+  ].join(' ');
 
   return (
     <button
       className={buttonClasses}
       disabled={disabled}
       onClick={onClick}
-      {...props}
     >
       {children}
     </button>
   );
-};
-
-export default Button;
+}

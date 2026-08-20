@@ -5,7 +5,6 @@ import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Dashboard from './pages/Dashboard';
-import Billing from './pages/Billing';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
 
@@ -13,7 +12,6 @@ function ScreenBar() {
   const loc = useLocation();
   const navs = [
     { path: '/', label: 'Dashboard' },
-    { path: '/billing', label: 'Billing' },
     { path: '/signup', label: 'Signup' },
     { path: '/login', label: 'Login' }
   ];
@@ -52,7 +50,6 @@ export default function App() {
               <div className="pt-10 min-h-screen">
                 <Routes>
                   <Route path='/' element={<Dashboard />} />
-        <Route path='/billing' element={<Billing />} />
         <Route path='/signup' element={<Signup />} />
         <Route path='/login' element={<Login />} />
                   <Route path="*" element={<Dashboard />} />

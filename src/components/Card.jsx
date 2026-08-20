@@ -1,17 +1,26 @@
 import React from 'react';
 
-const Card = ({
+export default function Card({
   children,
+  title,
+  footer,
   className = '',
-  ...props
-}) => {
-  const baseClasses = 'bg-white rounded-lg shadow-md overflow-hidden dark:bg-gray-800';
-
+}) {
   return (
-    <div className={`${baseClasses} ${className}`} {...props}>
-      {children}
+    <div className={`bg-white rounded-lg shadow-md overflow-hidden ${className}`}>
+      {title && (
+        <div className="px-6 py-4 border-b border-gray-200">
+          <h3 className="text-lg font-medium text-gray-900">{title}</h3>
+        </div>
+      )}
+      <div className="p-6">
+        {children}
+      </div>
+      {footer && (
+        <div className="px-6 py-4 border-t border-gray-200">
+          {footer}
+        </div>
+      )}
     </div>
   );
-};
-
-export default Card;
+}
